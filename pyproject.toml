@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-safety-toolkit"
+version = "0.1.0"
+description = "Unified static architectural boundary linter and runtime AI agent / MCP safety harness"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "z3-solver>=4.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+astk = "agent_safety.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_safety*"]

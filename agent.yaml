@@ -1,0 +1,34 @@
+version: "2.0.0"
+project: "sentinel-agents"
+mode: "strict"
+
+policy:
+  max_consecutive_identical_calls: 3
+  max_session_calls: 200
+  max_session_tokens: 250000
+  blocked_commands:
+    - "rm -rf"
+    - "del /f /s /q"
+    - "format "
+    - "git push --force"
+    - "git push -f"
+  protected_paths:
+    - ".env"
+    - ".git/"
+    - "id_rsa"
+    - "credentials.json"
+  secret_patterns:
+    - "sk-[A-Za-z0-9]{20,}"
+    - "ghp_[A-Za-z0-9]{30,}"
+    - "AKIA[0-9A-Z]{16}"
+    - "AIza[0-9A-Za-z\\-_]{35}"
+
+post_hooks:
+  boundary_gate_enabled: true
+  boundary_script_path: "../../boundarycheck/boundarycheck.py"
+  max_log_chars: 2000
+
+targets:
+  claude_code: ".claude/settings.json"
+  cursor: ".cursor/rules/sentinel.mdc"
+  vscode: ".github/copilot-instructions.md"

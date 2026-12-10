@@ -1,0 +1,23 @@
+﻿{
+  "dialect": "postgres",
+  "allow_only_select": true,
+  "block_select_star": true,
+  "max_limit": 1000,
+  "require_limit": true,
+  "blocked_tables": [
+    "pg_shadow",
+    "information_schema",
+    "audit_secrets",
+    "api_credentials"
+  ],
+  "pii_columns": [
+    "email",
+    "phone",
+    "ssn",
+    "emirates_id",
+    "passport_number",
+    "salary",
+    "password_hash",
+    "credit_card"
+  ]
+}

@@ -1,0 +1,30 @@
+name: Sentinel Agents CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Package & Test Tools
+        run: |
+          python -m pip install -e ".[dev]"
+
+      - name: Run 15-Test Governance Suite
+        run: |
+          python -m pytest -v
+
+      - name: Verify CLI Sync, Lint & Benchmark
+        run: |
+          sentinel-forge sync
+          sentinel-forge lint
+          python benchmarks/run_bench.py
